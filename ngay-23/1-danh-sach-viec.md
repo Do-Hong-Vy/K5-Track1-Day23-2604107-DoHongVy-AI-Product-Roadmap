@@ -8,14 +8,14 @@ Mẫu câu: *Ta tin rằng [làm X] cho [ai] sẽ [đạt kết quả Y]. Ta bi�
 
 | # | Việc, cho ai | Kết quả muốn đạt | Giả thuyết: Ta tin rằng … sẽ … | Chỉ số, ngưỡng, ngày kiểm chứng |
 |---|---|---|---|---|
-| 1 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 2 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 3 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 4 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 5 | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> | <!-- Điền --> |
-| 6 | | | | |
-| 7 | | | | |
-| 8 | | | | |
+| 1 | Vá khóa chống hoàn trùng (`idempotency_key`), đối soát sổ cái, bật 10 event telemetry và xây bộ đề chuẩn 200 ca có 2 người chấm độc lập cho đội vận hành và CSKH LogiX-VN | Đủ hạ tầng an toàn sổ cái, dữ liệu đo phút duyệt thật và bộ đề chuẩn có độ tin cậy trước khi mở pilot | Ta tin rằng vá khóa sổ cái, bật đủ 10 event có `trace_id` và xây bộ đề chuẩn 200 ca có 2 người chấm độc lập cho đội vận hành và CSKH LogiX-VN sẽ chặn lỗi hoàn trùng và đo được đúng chất lượng trước khi tăng tự động| `0` ca hoàn trùng và `0` ca lệch trên `100%` event `refund_ledger_write`; `10/10` event ghi đủ phút duyệt thật; 2 người chấm khớp `≥ 80%` trên `200 ca` trước `ngày 30` |
+| 2 | Giới hạn tối đa 2 lần chạy và triển khai trợ lý gợi ý kèm giao diện đối chiếu rút gọn cho 20 nhân viên CSKH xử lý đơn `noi_dia` và `hang_nang` | Rút ngắn thời gian duyệt, giảm chi phí hệ thống và tăng tỉ lệ đơn xử lý trọn vẹn trong 24 giờ | Ta tin rằng giới hạn tối đa 2 lần chạy và rút gọn giao diện đối chiếu cho 20 nhân viên CSKH xử lý đơn `noi_dia` và `hang_nang` sẽ hạ giờ duyệt dưới ngưỡng hòa vốn và giữ chi phí thấp nhất toàn hệ thống| Phút duyệt đo thật `≤ 4,8 phút/lần`; tỉ lệ sửa+bỏ gợi ý `< 15%`; CPS biến đổi `≤ 8.000 đ`; tỉ lệ đóng 24h không mở lại 7 ngày tăng `≥ +6 điểm %` so với đối chứng (`n` hiệu dụng `≥ 859/nhóm`) trước `ngày 60` |
+| 3 | Xóa cache bảng giá tự động gắn `phien_ban_bang_gia`, kiểm toán mẫu 100 đơn/tuần và hiển thị phép tính hoàn tiền minh bạch trong tin nhắn gửi khách hàng LogiX-VN | Triệt tiêu lỗi ngầm lệch bảng giá và giảm đơn mở lại vì khách nghi hoàn thiếu | Ta tin rằng xóa cache bảng giá theo `phien_ban_bang_gia`, kiểm toán mẫu 100 đơn/tuần và ghi rõ phép tính hoàn tiền cho khách hàng LogiX-VN sẽ chặn lỗi lệch tiền âm thầm và cắt khiếu nại mở lại| Tỉ lệ đơn lệch tiền trên `audit_sample_checked` (`100 đơn/tuần`) `< 1%` và `0` ca mở lại do nghi hoàn thiếu mỗi tuần trong `4 tuần` liên tiếp trước `ngày 90` |
+| 4 | Gắn nhãn thông báo tương tác AI (Luật AI Điều 11), lập hồ sơ phân loại rủi ro (Điều 9) và lọc dữ liệu cá nhân trong log cho khách hàng và Pháp chế LogiX-VN | Đáp ứng đầy đủ nghĩa vụ minh bạch và phân loại rủi ro trước khi cho AI tự xử lý giao dịch hoàn tiền | Ta tin rằng gắn thông báo AI ngay từ đầu luồng, lập hồ sơ phân loại rủi ro và lọc dữ liệu cá nhân trong log cho khách hàng và Pháp chế LogiX-VN sẽ giúp sản phẩm đạt chuẩn pháp lý để lên mức tự động cao hơn| `100%` hội thoại có nhãn thông báo AI từ `ngày 15`; hồ sơ phân loại rủi ro và rà soát dữ liệu cá nhân được Pháp chế ký duyệt với `0` hạng mục vi phạm trước `ngày 75` |
+| 5 | Tự động phê duyệt và ghi sổ cái một phần (Mức 2) cho đơn `noi_dia` giá trị nhỏ (`≤ 200.000 đ`) độ tin cậy cao tại 12 depot | Đưa tỉ lệ duyệt xuống 15% để đạt biên tiết kiệm ≥ 60% và mở rộng toàn bộ 12 depot | Ta tin rằng tự động xử lý Mức 2 cho đơn `noi_dia` giá trị nhỏ độ tin cậy cao tại 12 depot sẽ đưa biên lợi nhuận tiết kiệm vượt 60% mà vẫn giữ an toàn tài chính| Xử lý đúng `≥ 97%` trên `≥ 500 ca` bộ đề; chi phí mỗi việc (có cố định) `≤ 3.500 đ` (biên `≥ 75%`); mở lại 7 ngày `≤ 3,5%` tại mốc quyết định `ngày 90` và kiểm chứng vận hành trước `ngày 150` |
+| 6 | Tóm tắt hội thoại khiếu nại và lý do chuyển ca cho Trưởng nhóm CSKH rà soát cuối ngày | Giảm thời gian đọc lại các ca `handoff_to_staff` và ca mở lại cuối ngày | Ta tin rằng dùng tính năng tóm tắt hội thoại và lý do chuyển ca cho Trưởng nhóm CSKH rà soát cuối ngày sẽ giúp phát hiện nhanh lỗi lặp mà không tốn công kỹ sư tự xây| Thời gian đọc ca chuyển lên giảm `≥ 40%` (từ ~5 phút còn `≤ 3 phút`) và tóm tắt đúng ý chính `≥ 90%` trên `100 ca` mẫu trước `ngày 120` |
+| 7 | Mở rộng trợ lý sang xử lý hoàn phí nhóm khách `doi_tac` có hợp đồng điều khoản B2B riêng cho đội CSKH đối tác | Mở rộng độ phủ sau khi đã ổn định nhóm `noi_dia + hang_nang` | Ta tin rằng mở rộng trợ lý sang xử lý đơn `doi_tac` khi hợp đồng B2B đã chuẩn hóa cho đội CSKH đối tác sẽ giảm tải xử lý thủ công mà không làm phát sinh sai điều khoản| Tỉ lệ thành công nhóm `doi_tac` đạt `≥ 80%` (từ mốc `54,41%` CS9), CPS biến đổi `≤ 6.000 đ` và `0` ca sai điều khoản trên `≥ 300 ca` trước `ngày 240` |
+| 8 | Tự động hóa xử lý hoàn phí tuyến `quoc_te` cho nhân viên CSKH quốc tế | Loại bỏ khoản lỗ chi phí khi AI xử lý tuyến có tỉ lệ lỗi cao và phụ thuộc chứng từ ngoài | Ta tin rằng không tự động hóa tuyến `quoc_te` bằng mô hình hiện tại cho nhân viên CSKH quốc tế sẽ tránh đốt chi phí gấp `1,876×` tự làm và tránh lặp lỗi tới 3 lần vô ích| Chỉ xem xét khi tích hợp được API đối tác quốc tế để đưa CPS từ `22.515,17 đ` (`1,876×` tự làm) xuống `≤ 6.000 đ` và tỉ lệ thành công từ `27,33%` lên `≥ 80%` trước `ngày 360` |
 | 9 | | | | |
 | 10 | | | | |
 
@@ -25,15 +25,15 @@ Cột **Điểm** và **Hạng** để trống: chạy `python3 scripts/tinh_die
 
 | # | Độ phủ (1–5) | Tác động (1–5) | Tự tin (0,5 / 0,8 / 1) | Công sức (1–5) | Sẵn sàng dữ liệu (0–1) | Sẵn sàng đánh giá (0–1) | Rủi ro bị nuốt (0–1) | Điểm | Hạng | Chọn | Lý do |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | | | | |
-| 2 | | | | | | | | | | | |
-| 3 | | | | | | | | | | | |
-| 4 | | | | | | | | | | | |
-| 5 | | | | | | | | | | | |
-| 6 | | | | | | | | | | | |
-| 7 | | | | | | | | | | | |
-| 8 | | | | | | | | | | | |
+| 1 | 5 | 5 | 0,8 | 2 | 0,8 | 0,3 | 0,1 | 7,36 | 1 | Tự làm | Việc chìm bắt buộc từ NV0 dòng 4 và ĐK1–ĐK2 Gate 2a; Sẵn sàng đánh giá 0,3 vì mới có 20 ca PAIR chưa có nhãn độc lập; rủi ro bị nuốt 0,1 vì khóa sổ cái và bộ đề riêng của LogiX-VN |
+| 2 | 5 | 5 | 0,8 | 2 | 0,8 | 0,3 | 0,2 | 6,98 | 2 | Tự làm | Phủ 81,8% tổng lượng đơn (`noi_dia + hang_nang`), CS9 chứng minh giới hạn 2 lần chạy rẻ nhất hệ thống (6.901.220 đ) và CPS có cố định 4.599 đ (0,38×); Tự tin 0,8 vì phút duyệt vẫn là `simulated` |
+| 3 | 4 | 4 | 0,8 | 2 | 0,7 | 0,3 | 0,2 | 4,32 | 3 | Tự làm | Xử lý trực tiếp ca lỗi ngầm 17 (cache bảng giá) và ca 18 (khách nghi hoàn thiếu) trong `bang_loi.md`; gắn chặt bảng giá và quy trình kiểm toán nội bộ nên bị nuốt thấp (0,2) |
+| 4 | 5 | 3 | 0,8 | 2 | 0,6 | 0,2 | 0,1 | 3,99 | 4 | Tự làm | Đưa vào tầng Bây giờ dù đứng hạng 4 vì có hạn cứng pháp lý: Luật Trí tuệ nhân tạo Điều 11 bắt buộc ngay từ Mức 0 và Điều 9 phải hoàn tất trước cổng Mức 2; tuân thủ không thể giao cho hãng model |
+| 5 | 4 | 5 | 0,5 | 3 | 0,6 | 0,2 | 0,2 | 2,10 | 5 | Tự làm | Mức đích kinh tế đạt biên 75% (2.960 đ/việc ở bảng C NV3) nhưng Tự tin mới 0,5 vì chưa đo phút duyệt thật và chưa qua cổng Mức 1; xếp vào tầng Tiếp theo |
+| 6 | 3 | 2 | 0,8 | 1 | 0,7 | 0,3 | 0,9 | 1,98 | 6 | Mua | Rủi ro bị nuốt 0,9 vì công cụ CRM/ticket và mô hình nền đã có sẵn tính năng tóm tắt hội thoại; chọn Mua add-on có sẵn để dồn công sức kỹ sư cho quy trình hoàn phí cốt lõi |
+| 7 | 2 | 3 | 0,5 | 4 | 0,2 | 0,2 | 0,2 | 0,41 | 7 | Chờ | Sẵn sàng dữ liệu mới 0,2 (điều khoản B2B chưa số hóa), chỉ chiếm 5,7% mẫu và CPS trước cố định là 10.214,87 đ (0,851× tự làm); xem lại ngày 180 sau khi Mức 2 ổn định và dữ liệu hợp đồng chuẩn hóa |
+| 8 | 2 | 1 | 1 | 5 | 0,1 | 0,2 | 0,3 | 0,20 | 8 | Không làm | Bằng chứng CS9 rất chắc (150 yc, 348 lượt chạy, Tự tin 1): CPS 22.515,17 đ (1,876× tự làm), thành công 27,33%, `ok` lần 1–3 tụt 30,0% → 11,4% → 2,2%; Sẵn sàng dữ liệu 0,1 nên không làm để tránh đề xuất lại |
 | 9 | | | | | | | | | | | |
 | 10 | | | | | | | | | | | |
 
-- Vì sao việc hạng 1 đứng đầu: <!-- Điền: 1–2 câu, dẫn về hệ số nào -->
+- Vì sao việc hạng 1 đứng đầu: Việc 1 đạt điểm cao nhất (7,36) nhờ Độ phủ `5`, Tác động `5`, Công sức thấp `2`, Sẵn sàng dữ liệu cao `0,8` và Rủi ro bị nuốt rất thấp `0,1` (nhỉnh hơn Việc 2 ở 6,98 điểm do rủi ro bị nuốt `0,1` so với `0,2`), đồng thời đây là việc chìm tiên quyết để giải quyết đầu vào `Chưa` ở NV0 dòng 4 và chặn 2 lỗi hệ thống nặng (ca 7, ca 20) trước khi mở rộng pilot.

@@ -8,16 +8,16 @@ Cột "Có / Chưa" ghi đúng một chữ: `Có` hoặc `Chưa`.
 
 | # | Đầu vào | Có / Chưa | Nếu có: tên file, link hoặc con số dùng lại | Dùng ở đâu, hoặc việc cần làm nếu chưa có |
 |---|---|---|---|---|
-| 1 | Kinh tế sản phẩm (CS9): chi phí mỗi việc, biên lợi nhuận, kịch bản, điều kiện dừng | <!-- Có / Chưa --> | <!-- Điền --> | <!-- Điền --> |
-| 2 | Tài liệu yêu cầu sản phẩm, ghi chép phỏng vấn khách | <!-- Có / Chưa --> | <!-- Điền --> | <!-- Điền --> |
-| 3 | Bộ bằng chứng: kết quả đánh giá, danh sách rủi ro, báo cáo chạy thử | <!-- Có / Chưa --> | <!-- Điền --> | <!-- Điền --> |
-| 4 | Bộ đề chuẩn, báo cáo đánh giá, cổng phát hành | <!-- Có / Chưa --> | <!-- Điền --> | <!-- Điền --> |
-| 5 | Kế hoạch tuân thủ: phân loại rủi ro, dữ liệu cá nhân | <!-- Có / Chưa --> | <!-- Điền --> | <!-- Điền --> |
-| 6 | Bảng theo dõi chỉ số, luật xử lý ngày 30/60/90 | <!-- Có / Chưa --> | <!-- Điền --> | <!-- Điền --> |
+| 1 | Kinh tế sản phẩm (CS9): chi phí mỗi việc, biên lợi nhuận, kịch bản, điều kiện dừng | Có | [bang_chi_phi.md](https://github.com/Do-Hong-Vy/K5-L3B-DAY13-NhomABC-LaunchEconomics/blob/main/report/team/bang_chi_phi.md) & [du_lieu_va_cong_thuc.md](https://github.com/Do-Hong-Vy/K5-L3B-DAY13-NhomABC-LaunchEconomics/blob/main/docs/du_lieu_va_cong_thuc.md): tự làm `12.000 đ/yc`, token+tool `274,65 đ/yc` (token `204,65 đ`, tool `70 đ`), giờ nhân viên `2.000 đ/phút` (`120.000 đ/giờ`), cố định `40 triệu/tháng = 1.185,19 đ/việc`, CPS toàn mẫu `4.471,97 đ`, phạm vi pilot `4.599,09 đ` (`noi_dia` 2.695,64 đ; `hang_nang` 8.220,73 đ), xem lại 100% `11.742,79–12.414,50 đ` (`simulated`) | Dùng cho mục B ở NV3 (tính chi phí và biên theo 4 mức tự động), dòng 7 Căn cứ kinh tế và dòng 8 Điều kiện dừng ở NV4 |
+| 2 | Tài liệu yêu cầu sản phẩm, ghi chép phỏng vấn khách | Có | [ho_so_launch_v0.md](https://github.com/Do-Hong-Vy/K5-L3B-DAY13-NhomABC-LaunchEconomics/blob/main/report/team/ho_so_launch_v0.md) & [group_report.md](https://github.com/Do-Hong-Vy/K5-L3B-DAY13-NhomABC-LaunchEconomics/blob/main/report/team/group_report.md): 12 depot, 40 CSKH, 45.000 yc/tháng, phạm vi `noi_dia + hang_nang` (loại `quoc_te`, `doi_tac`), 4 điều kiện Gate 2a; chưa có phỏng vấn sâu khách cuối | Dùng làm nguồn liệt kê danh sách việc và viết giả thuyết ở NV1; bổ sung phỏng vấn 5 nhân viên CSKH trong tuần đầu pilot nếu tỉ lệ sửa/bỏ > 40% |
+| 3 | Bộ bằng chứng: kết quả đánh giá, danh sách rủi ro, báo cáo chạy thử | Có | [bang_loi.md](https://github.com/Do-Hong-Vy/K5-L3B-DAY13-NhomABC-LaunchEconomics/blob/main/report/team/bang_loi.md) (20 ca PAIR, 5 ca khắc phục: ca 4, 7, 9, 17, 18) & [chi_so.md](https://github.com/Do-Hong-Vy/K5-L3B-DAY13-NhomABC-LaunchEconomics/blob/main/report/team/chi_so.md) (chạy thử 1.200 yc: `82,83%` đóng 24h không mở lại 7 ngày, `27,12%` bỏ qua gợi ý, `4,25%` mở lại 7 ngày / pilot `3,97%`, 3 rủi ro kinh tế) | Dùng chọn các việc vá lỗi hệ thống & lỗi ngầm (ca 7, 17, 18, 20) ở NV1–NV2 và làm mốc nền cho các cổng đánh giá ở NV3 |
+| 4 | Bộ đề chuẩn, báo cáo đánh giá, cổng phát hành | Chưa | Mới có 20 ca lỗi PAIR nhưng chưa có bộ nhãn độc lập thứ hai trong `bang_loi.md`; chưa có bộ đề chuẩn ≥ 200 ca và cổng phát hành tự động | Xây bộ đề chuẩn 200 ca (`noi_dia + hang_nang`) có 2 người chấm độc lập đạt đồng thuận ≥ 80%, vá khóa sổ cái và bật đủ 10 event telemetry đo phút duyệt thật (đưa thành Việc 1 ở NV1 và tầng Bây giờ) |
+| 5 | Kế hoạch tuân thủ: phân loại rủi ro, dữ liệu cá nhân | Chưa | Chưa có hồ sơ phân loại rủi ro theo Luật Trí tuệ nhân tạo (Điều 9, Điều 11) và đánh giá xử lý dữ liệu cá nhân cho giao dịch hoàn tiền | Gắn thông báo khách đang tương tác có hỗ trợ AI (Điều 11) ngay từ Mức 0 và lập hồ sơ phân loại rủi ro + rà soát dữ liệu cá nhân (Điều 9) do Pháp chế duyệt trước Mức 2 (đưa thành Việc 4 ở NV1 và tầng Bây giờ) |
+| 6 | Bảng theo dõi chỉ số, luật xử lý ngày 30/60/90 | Có | [chi_so.md](https://github.com/Do-Hong-Vy/K5-L3B-DAY13-NhomABC-LaunchEconomics/blob/main/report/team/chi_so.md) (5 chỉ số, 10 event gắn `trace_id`) & [pilot_plan.yaml](https://github.com/Do-Hong-Vy/K5-L3B-DAY13-NhomABC-LaunchEconomics/blob/main/report/team/pilot_plan.yaml) (20+20 nhân viên, MDE +6 điểm %, `m ≥ 299`, 4 luật dừng 4 vế, rollback 30 phút) | Dùng làm chỉ số thành công ở NV1, điều kiện dừng ở `3-lo-trinh-ba-tang.md`, mở rộng thành lịch rà soát ngày 30/60/90 và 4 sự kiện ở `4-ra-soat.md` |
 
 ## B · Mục tiêu và chỉ số
 
-- Chỉ số Sao Bắc Đẩu: <!-- Điền: một chỉ số thể hiện giá trị cho khách, có đơn vị và chu kỳ đo -->
-- Chỉ số đầu vào 1: <!-- Điền: yếu tố đội tác động trực tiếp được -->
-- Chỉ số đầu vào 2: <!-- Điền -->
-- Chỉ số đầu vào 3: <!-- Điền -->
+- Chỉ số Sao Bắc Đẩu: Số yêu cầu hoàn phí của khách hàng được xử lý đúng chính sách, đóng trong 24 giờ và không mở lại trong 7 ngày mỗi tuần (đơn vị: yêu cầu/tuần, chu kỳ đo: hằng tuần).
+- Chỉ số đầu vào 1: Tỉ lệ yêu cầu trong phạm vi nội địa và hàng nặng được trợ lý xử lý thành công không phải làm lại (% yêu cầu `thanh_cong` / tổng yêu cầu phạm vi, đo hằng tuần qua `trace_id`).
+- Chỉ số đầu vào 2: Tỉ lệ nhân viên CSKH phải sửa hoặc bỏ gợi ý của trợ lý (`quyet_dinh` = `sua` hoặc `bo` trên event `staff_review_decision`, đo hằng tuần; mốc chạy thử đang là 27,12%).
+- Chỉ số đầu vào 3: Thời gian nhân viên CSKH duyệt đơn trung bình mỗi lần đo thật từ event `staff_review_decision` (đơn vị: phút/lần duyệt, đo hằng tuần; ngưỡng hòa vốn CS9 ≤ 4,8 phút/lần).

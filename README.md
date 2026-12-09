@@ -105,10 +105,10 @@ Giờ tính từ lúc bắt đầu thực hành; trên lịch của slide (trang
 
 ## 1. Thông tin người nộp
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Lớp: <!-- Điền -->
-- Sản phẩm AI: <!-- Điền: một câu, sản phẩm làm gì, cho ai -->
+- Họ và tên: Đỗ Hồng Vỹ
+- Mã học viên: 2A202604107
+- Lớp: Track 1
+- Sản phẩm AI: Trợ lý AI xử lý yêu cầu hoàn phí cho nhân viên CSKH tại 12 depot của công ty vận tải LogiX-VN (đối soát chính sách, đề xuất số tiền hoàn và ghi sổ cái cho khoảng 45.000 yêu cầu/tháng).
 
 | Nhiệm vụ | File |
 |---|---|
